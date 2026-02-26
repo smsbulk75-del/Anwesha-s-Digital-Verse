@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anwesha's Digital Verse · Marketing</title>
+  <!-- Font Awesome 6 (free) for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #f9f7fe;
+      color: #1e1e2a;
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* gradient / brand touch */
+    .brand-gradient {
+      background: linear-gradient(135deg, #6b46c1 0%, #d53a9d 100%);
+    }
+
+    header {
+      background: white;
+      box-shadow: 0 10px 25px -8px rgba(0,0,0,0.1);
+      padding: 1.2rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 4px solid transparent;
+      border-image: linear-gradient(90deg, #6b46c1, #f472b6);
+      border-image-slice: 1;
+    }
+
+    .logo-area h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      background: linear-gradient(145deg, #3b2b67, #b13e8d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-area p {
+      font-size: 0.9rem;
+      color: #5f4b8b;
+      font-weight: 500;
+      margin-top: 0.2rem;
+      letter-spacing: 0.3px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      flex-wrap: wrap;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #2d2740;
+      font-size: 1.1rem;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links a i {
+      color: #b03e8f;
+      font-size: 1rem;
+    }
+
+    .nav-links a:hover {
+      color: #b13e8d;
+      transform: translateY(-2px);
+    }
+
+    /* main section padding */
+    .page-container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 2rem 2rem 1rem;
+      flex: 1;
+      width: 100%;
+    }
+
+    /* cards & sections */
+    .intro-card {
+      background: white;
+      border-radius: 2rem;
+      padding: 2.5rem 2.8rem;
+      margin-bottom: 3rem;
+      box-shadow: 0 25px 40px -18px rgba(107,70,193,0.25);
+      border: 1px solid rgba(255,255,255,0.6);
+      backdrop-filter: blur(2px);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .intro-text h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: linear-gradient(145deg, #34225b, #b64888);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.8rem;
+    }
+
+    .intro-text .tagline {
+      font-size: 1.3rem;
+      color: #3f3356;
+      margin-bottom: 1.8rem;
+    }
+
+    .contact-chip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      background: #f5f0ff;
+      border-radius: 60px;
+      padding: 1rem 2rem;
+      margin-top: 1rem;
+      align-items: center;
+    }
+
+    .chip-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #29213f;
+    }
+
+    .chip-item i {
+      font-size: 1.3rem;
+      background: white;
+      border-radius: 50%;
+      padding: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+      color: #a13d84;
+      width: 2.5rem;
+      text-align: center;
+    }
+
+    .address-block {
+      background: #ede7ff;
+      border-radius: 2rem;
+      padding: 1.8rem 2.2rem;
+      margin: 2.5rem 0 2rem;
+      border-left: 12px solid #ba67b0;
+    }
+
+    .address-block i {
+      color: #6b2f74;
+      margin-right: 12px;
+      font-size: 1.8rem;
+      vertical-align: middle;
+    }
+
+    .address-block p {
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: #2d2740;
+      display: inline-block;
+    }
+
+    /* page sections (privacy, terms, contact, copyright) */
+    .doc-section {
+      background: white;
+      border-radius: 2rem;
+      padding: 2rem 2.5rem;
+      margin: 2rem 0 2.5rem;
+      box-shadow: 0 10px 20px -5px rgba(86, 47, 121, 0.1);
+      scroll-margin-top: 2rem;
+    }
+
+    .doc-section h2 {
+      font-size: 2rem;
+      font-weight: 650;
+      border-left: 12px solid #d53a9d;
+      padding-left: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: #1b142c;
+    }
+
+    .doc-section h3 {
+      margin: 1.5rem 0 0.8rem;
+      color: #4a2f6b;
+      font-size: 1.5rem;
+    }
+
+    .doc-section p, .doc-section li {
+      color: #2b263b;
+      font-size: 1.1rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .doc-section ul {
+      padding-left: 2rem;
+      margin: 1rem 0;
+    }
+
+    .contact-dedicated {
+      background: #f1eaff;
+      border-radius: 1.5rem;
+      padding: 1.8rem 2.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      align-items: center;
+      margin: 1.5rem 0;
+    }
+
+    .contact-dedicated div i {
+      width: 2rem;
+      color: #b13e8d;
+    }
+
+    .footer-copyright {
+      background: #1c1427;
+      color: #e8dbfa;
+      padding: 2rem 2rem 1.8rem;
+      margin-top: 3.5rem;
+      border-radius: 3rem 3rem 0 0;
+    }
+
+    .footer-inner {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .copy-text {
+      font-size: 1.1rem;
+      letter-spacing: 0.3px;
+    }
+
+    .copy-text i {
+      color: #f472b6;
+      margin: 0 6px;
+    }
+
+    .footer-links a {
+      color: #d9c5ff;
+      margin-left: 2rem;
+      text-decoration: none;
+      border-bottom: 1px dotted;
+    }
+
+    .footer-links a:hover {
+      color: white;
+    }
+
+    hr {
+      border: 1px solid #382e4b;
+      margin: 1.5rem 0 0.5rem;
+    }
+
+    /* responsive */
+    @media (max-width: 800px) {
+      header {
+        flex-direction: column;
+        align-items: start;
+        gap: 1rem;
+      }
+      .intro-card {
+        padding: 2rem 1.5rem;
+      }
+      .contact-chip {
+        flex-direction: column;
+        align-items: flex-start;
+        border-radius: 30px;
+        gap: 0.8rem;
+      }
+      .footer-inner {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: start;
+      }
+      .footer-links a {
+        margin-left: 0;
+        margin-right: 1.5rem;
+      }
+    }
+
+    /* anchor offset for fixed header (smooth) */
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo-area">
+      <h1>Anwesha's Digital Verse</h1>
+      <p><i class="fas fa-chart-line" style="color:#b13e8d;"></i> Marketing Agency · Baguiati, Kolkata</p>
+    </div>
+    <div class="nav-links">
+      <a href="#home"><i class="fas fa-home"></i> Home</a>
+      <a href="#privacy"><i class="fas fa-lock"></i> Privacy</a>
+      <a href="#terms"><i class="fas fa-file-contract"></i> Terms</a>
+      <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+      <a href="#copyright"><i class="fas fa-copyright"></i> Copyright</a>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <!-- HOME section (includes full company details) -->
+    <section id="home">
+      <div class="intro-card">
+        <div class="intro-text">
+          <h2>Anwesha's Digital Verse</h2>
+          <div class="tagline"><i class="fas fa-bullseye" style="color:#b03e8f;"></i> your brand's digital universe</div>
+          <div class="contact-chip">
+            <span class="chip-item"><i class="fas fa-user-circle"></i> Anwesha Mondal</span>
+            <span class="chip-item"><i class="fas fa-phone-alt"></i> <a href="tel:+918017586675" style="text-decoration:none;color:#29213f;">8017586675</a></span>
+            <span class="chip-item"><i class="fas fa-envelope"></i> <a href="mailto:anweshasdigitalverse@gmail.com" style="text-decoration:none;color:#29213f;">anweshasdigitalverse@gmail.com</a></span>
+          </div>
+        </div>
+        <div style="font-size: 4rem; color: #c951a6; opacity: 0.4;">
+          <i class="fas fa-bullhorn"></i>
+        </div>
+      </div>
+
+      <!-- Address block (prominent) -->
+      <div class="address-block">
+        <i class="fas fa-map-pin"></i>
+        <p><strong>Anwesha's Digital Verse – Marketing Agency</strong><br>
+        Baguiati, Kolkata · West Bengal, India</p>
+      </div>
+
+      <!-- short intro / services hint (optional) -->
+      <div style="display: flex; gap: 1.5rem; flex-wrap: wrap; margin: 1rem 0 2rem;">
+        <span style="background:#ded1ff; padding:0.6rem 2rem; border-radius:40px;"><i class="fas fa-hashtag"></i> social media</span>
+        <span style="background:#ded1ff; padding:0.6rem 2rem; border-radius:40px;"><i class="fas fa-video"></i> content</span>
+        <span style="background:#ded1ff; padding:0.6rem 2rem; border-radius:40px;"><i class="fas fa-chart-pie"></i> analytics</span>
+      </div>
+    </section>
+
+    <!-- PRIVACY POLICY SECTION -->
+    <section id="privacy" class="doc-section">
+      <h2><i class="fas fa-shield-alt" style="margin-right: 15px; color:#b34584;"></i> Privacy Policy</h2>
+      <p><strong>Last updated:</strong> March 2025</p>
+      <p>At Anwesha's Digital Verse, we respect your privacy. This policy explains how we collect, use, and safeguard your information when you visit our marketing agency website or communicate with us.</p>
+      <h3>📌 Information we collect</h3>
+      <ul>
+        <li>Personal identification info (name, email, phone) provided via contact forms or email.</li>
+        <li>Usage data (cookies, analytics) to improve our services.</li>
+      </ul>
+      <h3>📌 How we use your data</h3>
+      <ul>
+        <li>To respond to inquiries and provide marketing consultation.</li>
+        <li>To personalise your experience and improve customer support.</li>
+        <li>To send occasional updates (only if you opt in).</li>
+      </ul>
+      <h3>📌 Sharing & security</h3>
+      <p>We never sell your data. Trusted third parties (mail servers, analytics) may process data under strict confidentiality. We implement industry-standard security.</p>
+      <p>For any privacy concerns, contact us at <a href="mailto:anweshasdigitalverse@gmail.com">anweshasdigitalverse@gmail.com</a>.</p>
+    </section>
+
+    <!-- TERMS AND CONDITIONS -->
+    <section id="terms" class="doc-section">
+      <h2><i class="fas fa-gavel" style="margin-right: 15px; color:#b34584;"></i> Terms & Conditions</h2>
+      <p>By using this website or engaging our marketing services, you agree to the following terms:</p>
+      <ul>
+        <li><strong>Services:</strong> Anwesha's Digital Verse provides digital marketing, social media management, and brand strategy. All projects are governed by a separate contract.</li>
+        <li><strong>Intellectual property:</strong> All content on this site (logos, text, graphics) is owned by or licensed to Anwesha Mondal. You may not reproduce without permission.</li>
+        <li><strong>Client responsibility:</strong> You agree to provide accurate information and timely feedback for campaigns. Delays may affect results.</li>
+        <li><strong>Limitation of liability:</strong> We are not liable for indirect damages or loss of business due to campaign performance. Our maximum liability is limited to the amount paid for services.</li>
+        <li><strong>Changes:</strong> Terms may be updated; continued use implies acceptance.</li>
+      </ul>
+      <p><i class="fas fa-check-circle" style="color:#7b4ca8;"></i> For full terms, please refer to your service agreement or contact us.</p>
+    </section>
+
+    <!-- CONTACT PAGE (explicit mail, phone, address, plus extra form illusion) -->
+    <section id="contact" class="doc-section">
+      <h2><i class="fas fa-address-card" style="margin-right: 15px; color:#b34584;"></i> Contact Anwesha's Digital Verse</h2>
+      <div class="contact-dedicated">
+        <div style="flex:1; min-width:200px;">
+          <p><i class="fas fa-user" style="width:2rem;"></i> <strong>Anwesha Mondal</strong> (Founder)</p>
+          <p><i class="fas fa-phone-alt"></i> <a href="tel:+918017586675">+91 80175 86675</a></p>
+          <p><i class="fas fa-envelope"></i> <a href="mailto:anweshasdigitalverse@gmail.com">anweshasdigitalverse@gmail.com</a></p>
+        </div>
+        <div style="flex:1;">
+          <p><i class="fas fa-map-marker-alt"></i> <strong>Baguiati, Kolkata</strong><br>
+          West Bengal, India — 700159</p>
+          <p><i class="fas fa-clock"></i> Mon–Fri, 10am – 7pm</p>
+        </div>
+      </div>
+      <p style="margin-top:1.5rem; font-style:italic;">Prefer to write? Use the email above — we reply within 24h. You can also reach us via phone or WhatsApp.</p>
+      <!-- subtle extra: all details repeated for clarity -->
+    </section>
+
+    <!-- COPYRIGHT SECTION -->
+    <section id="copyright" class="doc-section">
+      <h2><i class="fa-regular fa-copyright" style="margin-right: 10px;"></i> Copyright & legal</h2>
+      <p><strong>© 2025 Anwesha's Digital Verse</strong> (Agency operated by Anwesha Mondal). All rights reserved.</p>
+      <p>All content, including text, graphics, logos, and campaign materials displayed on this website or produced for clients, is the intellectual property of Anwesha's Digital Verse unless otherwise credited. Unauthorized use, reproduction, or distribution is strictly prohibited.</p>
+      <p>For permission to reuse any material, please contact: <a href="mailto:anweshasdigitalverse@gmail.com">anweshasdigitalverse@gmail.com</a>.</p>
+      <p style="margin-top:1rem;"><i class="fas fa-registered"></i> Anwesha's Digital Verse is a registered marketing entity under applicable laws.</p>
+    </section>
+  </main>
+
+  <!-- FOOTER with copyright and links -->
+  <footer class="footer-copyright">
+    <div class="footer-inner">
+      <div class="copy-text">
+        <i class="fa-regular fa-copyright"></i> 2025 Anwesha's Digital Verse (Anwesha Mondal) – Baguiati, Kolkata.  All rights reserved.
+      </div>
+      <div class="footer-links">
+        <a href="#privacy">Privacy</a>
+        <a href="#terms">Terms</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <hr style="border-color: #3c2b57;">
+    <div style="max-width:1300px; margin:1rem auto 0; color:#b8a7dd; font-size:0.95rem;">
+      <i class="fas fa-map-pin"></i> address: Anwesha's Digital Verse - Marketing Agency in Baguiati, Kolkata
+    </div>
+  </footer>
+
+  <!-- small floating back to top (optional) but keeps interaction) -->
+  <div style="position: fixed; bottom: 30px; right: 30px;">
+    <a href="#" style="background:#b34584; color:white; padding:12px 18px; border-radius:60px; box-shadow:0 4px 12px rgba(0,0,0,0.2);"><i class="fas fa-arrow-up"></i></a>
+  </div>
+</body>
+</html>
